@@ -7,8 +7,6 @@ a simple jellyfin discord rpc daemon written in golang
   <img src="images/series.png" width="48%" />  
 </p>
 
-supports local and public jellyfin instances, and doesn't require any extra api keys for cover art support on local instances
-
 ```md
 features:
   - lightweight
@@ -17,16 +15,15 @@ features:
   - cover art fetching
 ```
 
-> local cover art is served by a bridge service (jellyrpc.rot.sh) using the media id, it logs nothing and only discord's servers fetch the image
+> cover art is served by bridge (jellyrpc.rot.sh) if instance not public
 
 ## install
 
 ### arch (aur)
 
 ```bash
-yay -S jellyrpc
+yay -S jellyrpc # or paru, etc
 ```
-*replace `yay` with your preferred aur helper (e.g. paru)*
 
 ### other
 
@@ -40,44 +37,38 @@ cd jellyrpc
 make install
 ```
 
-> the makefile install action only supports unix like operating systems using systemd, non systemd systems will require manual service creation for your init system (e.g. openrc, runit, etc.)
+> makefile install action only supports systemd systems
 
-## quick setup
+## setup
 
+### quick
 ```bash
 jellyrpc setup
 ```
 
-this will run you through the full setup process, and supports Quick Connect for easy setup. alternatively you can use a user token or api key for authentication.
+very basic setup wizard. works with quick connect, user token, or api key
 
-check [troubleshooting](#troubleshooting) if you run into problems
+### manual
 
-> if something went wrong when you think it shouldn't have, please make an issue with the (redacted) output
+config file is at `~/.config/jellyrpc/config`, an example config can be found [here](https://github.com/snowmoe/jellyrpc/blob/main/config.example)
 
-## manual setup
+bare minimum values:
 
-create and/or edit the config file at `~/.config/jellyrpc/config`, an example config can be found [here](https://github.com/snowmoe/jellyrpc/blob/main/config.example)
+```ini
+JELLYFIN_URL=  # your jellyfin instance
+JELLYFIN_KEY=  # api key generated in jellyfin dashboard, see below for user token instead
+JELLYFIN_USER= # whos watching status to use
+```
+use `jellyrpc check` to test the config
 
-*if you installed from the aur an example file also exists at `/usr/share/doc/jellyrpc/config.example`*
-
-#### set the following (required) values:
-
-- `JELLYFIN_URL` with your jellyfin instance, ensuring you include the protocol
-- `JELLYFIN_KEY` with an api key generated under **dashboard > api keys** || see below to use without an api key
-- `JELLYFIN_USER` with the jellyfin username of who you want to use the status of
-
-run `jellyrpc check` to verify your config
-
-now you can run `systemctl --user enable --now jellyrpc` to start the daemon
-
-check [troubleshooting](#troubleshooting) if you run into problems
+then start the daemon: `systemctl --user enable --now jellyrpc`
 
 <details>
   <summary>
-<strong>if you can't use Quick Connect AND don't have an api key</strong>
+<strong>can't use quick connect and have no api key</strong>
   </summary>
 <br>
-if the jellyfin instance you're using doesn't support Quick Connect and you're unable to get an api key (e.g. friends instance) you can still extract a user token to use instead.
+if the jellyfin instance you're using doesn't support Quick Connect and you're unable to get an api key (e.g. friends instance) you can use a user token instead.
 <br><br>
 
 you can fetch this manually by looking at a requests `Authorization` header in devtools, and grabbing at the `Token=""` value
@@ -108,61 +99,68 @@ you can then just use this token in `jellyrpc setup` or for the `JELLYFIN_KEY` o
 
 |option|default|meaning|
 |-|:-:|-|
-|*`JELLYFIN_URL`|  | jellyfin instance to use
-|*`JELLYFIN_KEY`|  | jellyfin api key or user token
-|*`JELLYFIN_USER`|  | jellyfin user(name) to set the watching status of
+|`JELLYFIN_URL`|  | jellyfin instance to use
+|`JELLYFIN_KEY`|  | jellyfin api key or user token
+|`JELLYFIN_USER`|  | jellyfin user(name) to set the watching status of
 |`POLL_RATE`| 5 | how often the daemon will poll in seconds
 |`PAUSE_TIMEOUT`| 10 | number of minutes idle before stopping rpc (0 = disabled)
-|`APP_ID`| *see main.go* | discord app id to use for rpc
+|`APP_ID`| see [main.go](https://github.com/snowmoe/jellyrpc/blob/main/main.go) | discord app id to use for rpc
 |`ARTWORK_SOURCE`| auto | override artwork source for rpc (`jellyfin` or `bridge`)
 |`DB_LINK`| false | use rpc title as a link to imdb/tvdb for the episode/movie
-|`USE_EPISODE_ART`| false | prefer using per episode cover art (for series')
-
-*required
+|`USE_EPISODE_ART`| false | prefer using per episode cover art (for series)
 
 ## usage
+```
+USAGE
+  jellyrpc <subcommand>
 
-`jellyrpc <subcommand>`
-
-|subcommand|description|
-|-|-|
-|none / `run`|starts the daemon (default)|
-|`setup`|runs the setup wizard|
-|`check`|tests the config and jellyfin/discord connections|
-|`version`|prints the jellyrpc version or commit hash|
-|`help`|show usage|
+SUBCOMMANDS
+  run      start the daemon (default)
+  setup    run the setup wizard
+  check    test the config and jellyfin connection
+  version  print jellyrpc build version or hash
+  help     show this message
+```
 
 ## troubleshooting
 
 - run `jellyrpc check` and verify nothing fails
-- otherwise check the logs with `journalctl --user -u jellyrpc -n 30`*
-
-if neither of the above give a clue as to why it's failing then please make an issue! ..and provide logs ..and redact them first
-
-*if you aren't using systemd this will depend on your init system
+- or check the logs (`journalctl --user -u jellyrpc -n 30`)
+- or make an issue and attach log
 
 ## manual build
 
-you can build the binary with `make build`, or manually:
-
 ```bash
+make build
+
+# or
+
 git clone https://github.com/snowmoe/jellyrpc
 
 cd jellyrpc
 
-# embeds the version number (recommended)
-go build -ldflags="-s -w -X main.gitVersion=$(git describe --tags --abbrev=0)"
-
-# or build normally
 go build -ldflags="-s -w"
 ```
 
-then configure as normal, and run however you'd like
-
 ## update
 
-aur package updates automatically
+aur: automatic if i remember to bump
 
-otherwise run `git pull` in the cloned repo, then `make install` again or rebuild manually
+manual: `git pull` then `make install` again or rebuild manually
 
-finally restart the service e.g. `systemctl --user restart jellyrpc`
+then restart the service `systemctl --user restart jellyrpc`
+
+## future
+
+- [ ] improve setup
+  - [ ] secrets input
+  - [ ] colour/formatting
+- [ ] improve check
+  - [ ] more checks
+  - [ ] colour/formatting
+- [ ] windows support
+  - [ ] rpc over ipc
+  - [ ] install(er)
+  - [ ] service/sched task
+- [ ] nix flake option
+- [ ] open source the bridge service
