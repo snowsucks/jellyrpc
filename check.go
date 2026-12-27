@@ -9,8 +9,8 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/snowmoe/jellyrpc/internal/discord"
-	"github.com/snowmoe/jellyrpc/internal/jellyfin"
+	"github.com/snowsucks/jellyrpc/internal/discord"
+	"github.com/snowsucks/jellyrpc/internal/jellyfin"
 )
 
 type status int

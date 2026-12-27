@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/snowmoe/jellyrpc/internal/jellyfin"
+	"github.com/snowsucks/jellyrpc/internal/jellyfin"
 )
 
 func TestUpdateConfig(t *testing.T) {

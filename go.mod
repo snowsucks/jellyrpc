@@ -1,3 +1,3 @@
-module github.com/snowmoe/jellyrpc
+module github.com/snowsucks/jellyrpc
 
 go 1.26.4

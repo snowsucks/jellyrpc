@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/snowmoe/jellyrpc/internal/jellyfin"
+	"github.com/snowsucks/jellyrpc/internal/jellyfin"
 )
 
 type Config struct {

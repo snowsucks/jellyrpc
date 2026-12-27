@@ -8,8 +8,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/snowmoe/jellyrpc/internal/discord"
-	"github.com/snowmoe/jellyrpc/internal/jellyfin"
+	"github.com/snowsucks/jellyrpc/internal/discord"
+	"github.com/snowsucks/jellyrpc/internal/jellyfin"
 )
 
 const defaultAppID = "1517892834907394229"

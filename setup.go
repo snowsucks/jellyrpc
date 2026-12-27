@@ -19,7 +19,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/snowmoe/jellyrpc/internal/jellyfin"
+	"github.com/snowsucks/jellyrpc/internal/jellyfin"
 )
 
 type Prompt struct {

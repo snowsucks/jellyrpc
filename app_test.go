@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/snowmoe/jellyrpc/internal/discord"
-	"github.com/snowmoe/jellyrpc/internal/jellyfin"
-	"github.com/snowmoe/jellyrpc/internal/presence"
+	"github.com/snowsucks/jellyrpc/internal/discord"
+	"github.com/snowsucks/jellyrpc/internal/jellyfin"
+	"github.com/snowsucks/jellyrpc/internal/presence"
 )
 
 type fakeSessions struct {

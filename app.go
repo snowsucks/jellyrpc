@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/snowmoe/jellyrpc/internal/discord"
-	"github.com/snowmoe/jellyrpc/internal/jellyfin"
-	"github.com/snowmoe/jellyrpc/internal/presence"
+	"github.com/snowsucks/jellyrpc/internal/discord"
+	"github.com/snowsucks/jellyrpc/internal/jellyfin"
+	"github.com/snowsucks/jellyrpc/internal/presence"
 )
 
 // ms, jf epochs are unix millis

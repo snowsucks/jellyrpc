@@ -3,7 +3,7 @@ package presence
 import (
 	"testing"
 
-	"github.com/snowmoe/jellyrpc/internal/jellyfin"
+	"github.com/snowsucks/jellyrpc/internal/jellyfin"
 )
 
 func TestBuildPresenceEpisode(t *testing.T) {
