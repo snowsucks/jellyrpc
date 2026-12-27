@@ -30,7 +30,7 @@ yay -S jellyrpc # or paru, etc
 > requires `git`, `go` and `make`
 
 ```bash
-git clone https://github.com/snowmoe/jellyrpc
+git clone https://github.com/snowsucks/jellyrpc
 
 cd jellyrpc
 
@@ -50,7 +50,7 @@ very basic setup wizard. works with quick connect, user token, or api key
 
 ### manual
 
-config file is at `~/.config/jellyrpc/config`, an example config can be found [here](https://github.com/snowmoe/jellyrpc/blob/main/config.example)
+config file is at `~/.config/jellyrpc/config`, an example config can be found [here](https://github.com/snowsucks/jellyrpc/blob/main/config.example)
 
 bare minimum values:
 
@@ -104,7 +104,7 @@ you can then just use this token in `jellyrpc setup` or for the `JELLYFIN_KEY` o
 |`JELLYFIN_USER`|  | jellyfin user(name) to set the watching status of
 |`POLL_RATE`| 5 | how often the daemon will poll in seconds
 |`PAUSE_TIMEOUT`| 10 | number of minutes idle before stopping rpc (0 = disabled)
-|`APP_ID`| see [main.go](https://github.com/snowmoe/jellyrpc/blob/main/main.go) | discord app id to use for rpc
+|`APP_ID`| see [main.go](https://github.com/snowsucks/jellyrpc/blob/main/main.go) | discord app id to use for rpc
 |`ARTWORK_SOURCE`| auto | override artwork source for rpc (`jellyfin` or `bridge`)
 |`DB_LINK`| false | use rpc title as a link to imdb/tvdb for the episode/movie
 |`USE_EPISODE_ART`| false | prefer using per episode cover art (for series)
@@ -135,7 +135,7 @@ make build
 
 # or
 
-git clone https://github.com/snowmoe/jellyrpc
+git clone https://github.com/snowsucks/jellyrpc
 
 cd jellyrpc
 
