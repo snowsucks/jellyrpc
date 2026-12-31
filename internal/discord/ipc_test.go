@@ -262,6 +262,21 @@ func TestSetActivity(t *testing.T) {
 		}
 	})
 
+	t.Run("empty state ommited", func(t *testing.T) {
+		err := dc.SetWatching("Salmon", "", "", "", 0, 0)
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+
+		f := nextFrame(t, frames)
+		if a := decodeActivity(t, f); a.Details != "Salmon" {
+			t.Errorf("unexpected activity: %+v", a)
+		}
+		if strings.Contains(string(f.body), `"state"`) {
+			t.Errorf("expected no state key, got %s", f.body)
+		}
+	})
+
 	t.Run("empty clears", func(t *testing.T) {
 		err := dc.SetWatching("", "", "https://title", "https://art", 100, 200)
 		if err != nil {

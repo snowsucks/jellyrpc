@@ -46,9 +46,9 @@ type args struct {
 
 type activity struct {
 	Type       int         `json:"type"`
-	Details    string      `json:"details"`
+	Details    string      `json:"details,omitempty"`
 	DetailsURL string      `json:"details_url,omitempty"`
-	State      string      `json:"state"`
+	State      string      `json:"state,omitempty"`
 	Timestamps *timestamps `json:"timestamps,omitempty"`
 	Assets     *assets     `json:"assets,omitempty"`
 	Instance   bool        `json:"instance"`
